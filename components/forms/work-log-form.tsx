@@ -1,5 +1,6 @@
 "use client";
 
+import NextImage from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -895,10 +896,13 @@ function StaticSignaturePreview({
   return (
     <div className="overflow-hidden rounded-md border border-slate-300 bg-white">
       {value?.startsWith("data:image") ? (
-        <img
+        <NextImage
           src={value}
           alt="Aláírás"
+          width={800}
+          height={compact ? 72 : 110}
           className={`w-full object-contain ${compact ? "h-[72px]" : "h-[110px]"}`}
+          unoptimized
         />
       ) : (
         <div
@@ -1168,33 +1172,6 @@ function CheckLine({
   );
 }
 
-function SmallTextField({
-  label,
-  value,
-  onChange,
-  type = "text",
-  error
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  type?: "text" | "time";
-  error?: string;
-}) {
-  return (
-    <label className="grid gap-1 text-sm">
-      <span className="text-xs font-medium uppercase tracking-[0.14em] text-steel">{label}</span>
-      <input
-        type={type}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="border border-slate-300 px-3 py-2 text-sm"
-      />
-      {error ? <span className="text-xs text-danger">{error}</span> : null}
-    </label>
-  );
-}
-
 function SignaturePad({
   value,
   onChange,
@@ -1251,7 +1228,7 @@ function SignaturePad({
     } else {
       setIsEmpty(true);
     }
-  }, [value]);
+  }, [compact, value]);
 
   function getPoint(event: React.PointerEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
