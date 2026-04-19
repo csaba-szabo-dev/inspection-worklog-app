@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                      String                   @id @default(cuid())
+  email                   String                   @unique
+  passwordHash            String
+  fullName                String
+  emailVerified           Boolean                  @default(false)
+  emailVerifiedAt         DateTime?
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  formSubmissions         FormSubmission[]
+  emailVerificationTokens EmailVerificationToken[]
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model FormSubmission {
+  id                 String   @id @default(cuid())
+  userId             String
+  title              String
+  inspectionDate     DateTime
+  shift              String
+  inspectorName      String
+  department         String
+  location           String
+  assetId            String?
+  startedAt          String
+  finishedAt         String
+  weatherConditions  String?
+  workDescription    String
+  findings           String
+  correctiveActions  String
+  hazardsObserved    String?
+  ppeConfirmed       Boolean  @default(false)
+  areaSecured        Boolean  @default(false)
+  equipmentIsolated  Boolean  @default(false)
+  supervisorNotified Boolean  @default(false)
+  status             String
+  checklistItems     Json
+  signatureName      String
+  notes              String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, inspectionDate])
+}
