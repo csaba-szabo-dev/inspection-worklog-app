@@ -47,12 +47,19 @@ export async function getFormById(id: string, userId: string) {
 
 export async function createForm(userId: string, input: unknown) {
   const data = formSubmissionSchema.parse(input);
+  const normalizedData = {
+    ...data,
+    department: data.department ?? "",
+    weatherConditions: data.weatherConditions ?? "",
+    signatureName: data.signatureName ?? "",
+    notes: data.notes ?? ""
+  };
 
   const created = await prisma.formSubmission.create({
     data: {
       userId,
-      ...data,
-      inspectionDate: new Date(data.inspectionDate)
+      ...normalizedData,
+      inspectionDate: new Date(normalizedData.inspectionDate)
     }
   });
 
@@ -63,6 +70,13 @@ export async function createForm(userId: string, input: unknown) {
 
 export async function updateForm(id: string, userId: string, input: unknown) {
   const data = formSubmissionSchema.parse(input);
+  const normalizedData = {
+    ...data,
+    department: data.department ?? "",
+    weatherConditions: data.weatherConditions ?? "",
+    signatureName: data.signatureName ?? "",
+    notes: data.notes ?? ""
+  };
 
   const existing = await getFormById(id, userId);
 
@@ -77,8 +91,8 @@ export async function updateForm(id: string, userId: string, input: unknown) {
   const updated = await prisma.formSubmission.update({
     where: { id: existing.id },
     data: {
-      ...data,
-      inspectionDate: new Date(data.inspectionDate)
+      ...normalizedData,
+      inspectionDate: new Date(normalizedData.inspectionDate)
     }
   });
 
