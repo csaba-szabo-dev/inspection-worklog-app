@@ -2,6 +2,16 @@
 
 Production-ready full-stack inspection and work-log application built with Next.js App Router, TypeScript, Prisma, PostgreSQL, JWT session cookies, and Tailwind CSS.
 
+## Live Deployment
+
+- Live app: [inspection-worklog-app.vercel.app/login](https://inspection-worklog-app.vercel.app/login)
+- Production stack: `Vercel` + `Neon PostgreSQL` + `Resend` + `Namecheap DNS`
+- Production features enabled:
+  - email-verified registration flow
+  - protected dashboard and form routes
+  - PDF export
+  - online PostgreSQL persistence
+
 ## Features
 
 - Secure registration and login with hashed passwords using `bcryptjs`
@@ -145,6 +155,14 @@ The app also supports the requested non-`/api` aliases through middleware rewrit
 - Add rate limiting with your edge or load balancer
 - Add background jobs or queues if PDF generation volume grows significantly
 - Consider introducing role-based access control through a future `Role` model
+
+## Deployment Notes
+
+- Hosting: `Vercel`
+- Database: `Neon`
+- Email delivery: `Resend`
+- DNS/domain management: `Namecheap`
+- For production deploys, keep all secrets in Vercel Environment Variables and never commit them to Git.
 
 ## Notes
 
